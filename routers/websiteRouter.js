@@ -1,0 +1,36 @@
+const express = require('express');
+const websiteRouter = express.Router();
+
+const path = require('path');
+
+const { authenticate } = require('./authRoutes');
+
+function serveAlways(res, route) {
+    res.sendFile(path.join(__dirname, '../pages/' + route))
+}
+
+function serveAuthenticated(req, res, route) {
+    if(req.authenticated == true) {
+        return res.sendFile(path.join(__dirname, '../pages/' + route))
+    } else {
+        return res.redirect('/auth/login')
+    }
+}
+
+function serveUnauthenticated(req, res, route) {
+    if(req.authenticated == false) {
+        return res.sendFile(path.join(__dirname, '../pages/' + route))
+    } else {
+        return res.redirect('/dashboard')
+    }
+}
+
+websiteRouter.get('/auth/register', authenticate, (req, res) => { serveUnauthenticated(req, res, '/auth/register.html') })
+websiteRouter.get('/auth/login', authenticate, (req, res) => { serveUnauthenticated(req, res, '/auth/login.html') })
+
+websiteRouter.get('/', (req, res) => { serveAlways(res, '/index.html') })
+websiteRouter.get('/dashboard', authenticate, (req, res) => { serveAuthenticated(req, res, '/dashboard.html') })
+
+
+
+module.exports = websiteRouter;

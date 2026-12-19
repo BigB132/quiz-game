@@ -17,10 +17,6 @@ const userSchema = new mongoose.Schema({
         required: true,
     },
 
-    emailVerificationToken: {
-        type: Number,
-    },
-
 })
 
 const userModel = mongoose.model('Users', userSchema);

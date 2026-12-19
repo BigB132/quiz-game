@@ -1,12 +1,28 @@
+const path = require('path');
+const mongoose = require('mongoose');
+const cookieParser = require('cookie-parser');
+const morgan = require('morgan');
+
 const express = require('express');
 require('dotenv').config();
 
 const app = express();
 
-const authRouter = require('./routers/authRoutes');
+app.use(express.json());
+app.use(cookieParser());
+app.use(morgan('dev'))
 
-app.use('/auth', authRouter);
+const websiteRouter = require('./routers/websiteRouter')
+const { authRouter } = require('./routers/authRoutes');
 
+app.use('/api/auth', authRouter);
+app.use('/', websiteRouter);
+
+app.use(express.static(path.join(__dirname, "website")))
+
+mongoose.connect(process.env.DB_URI).then(() => {
+    console.log('Connected to MongoDB')
+})
 
 app.listen(process.env.PORT, () => {
     console.log("Server listening on port " + process.env.PORT)

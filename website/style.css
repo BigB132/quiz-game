@@ -1,0 +1,31 @@
+body {
+    background-color: #186263;
+    font-family: sans-serif;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 0px;
+}
+
+.content {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+.form {
+    background-color: #0f3e3f;
+    color: white;
+    display: block;
+    width: min-content;
+    padding: 32px;
+    border-radius: 16px;
+}
+
+.error {
+    color: red;
+    margin-bottom: 0px;
+    display: none;
+}
