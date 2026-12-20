@@ -1,11 +1,24 @@
 body {
     background-color: #186263;
     font-family: sans-serif;
+    margin: 0px;
+}
+
+header {
+    background-color: #0f3e3f;
+    padding: 8px;
+    justify-content: right;
+    display: flex;
 }
 
 h2 {
+    color: white; 
     text-align: center;
     margin-top: 0px;
+}
+
+h2.dashboard {
+    text-align: left;
 }
 
 .content {
@@ -29,3 +42,100 @@ h2 {
     margin-bottom: 0px;
     display: none;
 }
+
+
+/* create page */
+.create-content {
+    height: calc(100vh - 48px);
+    overflow: hidden;
+}
+
+.create-header {
+    display: flex;
+    justify-content: center;
+}
+
+.create-edit-window {
+    display: flex;
+}
+
+.create-sidebar {
+    width: 200px;
+}
+
+.create-slide {
+    margin: 2px;
+    background-color: #0f3e3f;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.create-slide-text {
+    color: white;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.create-question-answer {
+    display: block;
+}
+
+.create-questions {
+    display: grid;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    gap: 12px;
+}
+
+.create-question {
+    width: calc(100%);
+    font-size: 48px;
+    text-align: center;
+    margin: 12px;
+    border: none;
+    border-radius: 4px;
+}
+
+.create-answerrow {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.create-answer {
+    width: 48%;
+    height: 100%;
+    /* display: grid;
+    justify-content: center; */
+    border-radius: 16px;
+}
+
+.create-answerinput {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    border-radius: 16px;
+    border: none;
+    font-size: 48px;
+    text-align: center;
+    background-color: transparent;
+    color: white;
+}
+
+.create-answerinput::placeholder {
+    color: #bebebe;
+}
+
+.create-answerinput:focus {
+    outline: none;
+}
+
+.red { background-color: red; }
+.green { background-color: green; }
+.blue { background-color: blue; }
+.yellow { background-color: rgb(204, 204, 0); }
