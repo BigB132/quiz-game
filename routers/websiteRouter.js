@@ -31,6 +31,7 @@ websiteRouter.get('/auth/login', authenticate, (req, res) => { serveUnauthentica
 websiteRouter.get('/', (req, res) => { serveAlways(req, res, '/index.html') })
 websiteRouter.get('/dashboard', authenticate, (req, res) => { serveAuthenticated(req, res, '/dashboard.html') })
 websiteRouter.get('/create', authenticate, (req, res) => { serveAlways(req, res, '/create.html') })
+websiteRouter.get('/edit', authenticate, (req, res) => { serveAlways(req, res, '/edit.html') })
 
 
 module.exports = websiteRouter;

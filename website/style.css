@@ -43,34 +43,40 @@ h2.dashboard {
     display: none;
 }
 
-
 /* create page */
 .create-content {
+    color: white;
+    display: grid;
+    justify-content: center;
+}
+
+/* edit page */
+.edit-content {
     height: calc(100vh - 48px);
     overflow: hidden;
 }
 
-.create-header {
+.edit-header {
     display: flex;
     justify-content: center;
 }
 
-.create-edit-window {
+.edit-edit-window {
     display: flex;
 }
 
-.create-sidebar {
+.edit-sidebar {
     width: 200px;
 }
 
-.create-slide {
+.edit-slide {
     margin: 2px;
     background-color: #0f3e3f;
     padding: 4px;
     border-radius: 4px;
 }
 
-.create-slide-text {
+.edit-slide-text {
     color: white;
     text-wrap: nowrap;
     text-overflow: ellipsis;
@@ -78,11 +84,11 @@ h2.dashboard {
     overflow: hidden;
 }
 
-.create-question-answer {
+.edit-question-answer {
     display: block;
 }
 
-.create-questions {
+.edit-questions {
     display: grid;
     justify-content: center;
     height: 100%;
@@ -90,7 +96,7 @@ h2.dashboard {
     gap: 12px;
 }
 
-.create-question {
+.edit-question {
     width: calc(100%);
     font-size: 48px;
     text-align: center;
@@ -99,7 +105,7 @@ h2.dashboard {
     border-radius: 4px;
 }
 
-.create-answerrow {
+.edit-answerrow {
     width: 100%;
     height: 100%;
     display: flex;
@@ -107,15 +113,13 @@ h2.dashboard {
     gap: 12px;
 }
 
-.create-answer {
+.edit-answer {
     width: 48%;
     height: 100%;
-    /* display: grid;
-    justify-content: center; */
     border-radius: 16px;
 }
 
-.create-answerinput {
+.edit-answerinput {
     width: 100%;
     height: 100%;
     display: flex;
@@ -127,11 +131,11 @@ h2.dashboard {
     color: white;
 }
 
-.create-answerinput::placeholder {
+.edit-answerinput::placeholder {
     color: #bebebe;
 }
 
-.create-answerinput:focus {
+.edit-answerinput:focus {
     outline: none;
 }
 

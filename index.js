@@ -14,9 +14,11 @@ app.use(morgan('dev'))
 
 const websiteRouter = require('./routers/websiteRouter')
 const { authRouter } = require('./routers/authRoutes');
+const quizRouter = require('./routers/quizRoutes');
 
 app.use('/api/auth', authRouter);
 app.use('/', websiteRouter);
+app.use('/api/quiz', quizRouter);
 
 app.use(express.static(path.join(__dirname, "website")))
 

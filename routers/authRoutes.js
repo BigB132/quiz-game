@@ -192,9 +192,7 @@ async function authenticate(req, res, next) {
         return next();
     } catch(err) {
         console.log('No valid token provided')
-        console.log("Error while authenticating:", err);
         req.authenticated = false;
-        console.log('unauthenticated')
         return next();
     }
 

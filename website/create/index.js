@@ -1,85 +1,26 @@
-const slideList = [];
-let selectedSlide = null;
+async function create() {
 
-const question = document.getElementById('question')
-const answer1 = document.getElementById('answer1')
-const answer2 = document.getElementById('answer2')
-const answer3 = document.getElementById('answer3')
-const answer4 = document.getElementById('answer4')
+    const quizname = document.getElementById('quiz-name').value;
 
-function newSlide() {
-    slideList.push({ question: "", a1: "", a2: "", a3: "", a4: "" });
-    renderSlides();
-}
+    try {
 
-function deleteSlide(slideId) {
-    slideList.splice(slideId, 1);
-    renderSlides();
-}
-
-function selectSlide(slideIdx) {
-
-    selectedSlide = slideIdx;
-
-    question.value = slideList[slideIdx].question;
-    answer1.value = slideList[slideIdx].a1;
-    answer2.value = slideList[slideIdx].a2;
-    answer3.value = slideList[slideIdx].a3;
-    answer4.value = slideList[slideIdx].a4;
-
-}
-
-function renderSlides() {
-
-    console.log(slideList)
-    
-    const slides = document.getElementById('slides');
-
-    slides.replaceChildren();
-
-    console.log(slideList)
-
-    for (const [slideIdx, slideData] of slideList.entries()) {
-
-        const slide = document.createElement('div');
-        slide.id = 'slide' + slideIdx;
-        slide.className = "create-slide"
-        slide.addEventListener('click', () => { selectSlide(slideIdx) })
-
-        const deleteBtn = document.createElement('button');
-        deleteBtn.textContent = "Delete";
-        deleteBtn.addEventListener('click', () => { 
-            slide.remove();
-            deleteSlide(slideIdx);
+        const response = await fetch('/api/quiz/create', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ quizname })
         })
 
-        const slideText = document.createElement('p');
-        slideText.className = "create-slide-text";
-        slideText.textContent = slideData.question || "No question yet";
+        if(response.ok) {
+            const data = await response.json();
+            if(data.success) {
+                window.location = "/edit/?" + data.quizId;
+            }
+        }
 
-        slide.appendChild(slideText);
-        slide.appendChild(deleteBtn)
-
-        slides.appendChild(slide);
-
-        selectSlide(slideIdx);
-
-    }
+    } catch(err) {
+        console.log(err)
+    } 
 
 }
-
-function save() {
-
-}
-
-document.getElementById('newslidebtn').addEventListener('click', newSlide)
-
-question.addEventListener('input', () => { slideList[selectedSlide].question = question.value });
-answer1.addEventListener('input', () => { slideList[selectedSlide].a1 = answer1.value });
-answer2.addEventListener('input', () => { slideList[selectedSlide].a2 = answer2.value });
-answer3.addEventListener('input', () => { slideList[selectedSlide].a3 = answer3.value });
-answer4.addEventListener('input', () => { slideList[selectedSlide].a4 = answer4.value });
-
-question.addEventListener('focusout', () => { renderSlides() })
-
-newSlide();

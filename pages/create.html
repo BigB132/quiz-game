@@ -12,53 +12,18 @@
 
         <header>
 
-            <button>Save</button>
-            <button>Try out</button>
-
         </header>
 
         <div class="create-content">
 
-            <!-- everything together -->
-            <div class="create-edit-window">
+            <label>Quiz Name</label>
+            <input id="quiz-name" type="text">
 
-                <!-- sidebar -->
-                <div class="create-sidebar">
-                    <div id="slides"></div>
-                    <button id="newslidebtn">New Question</button>
-                </div>
-
-                <!-- main content -->
-                <div class="create-question-answer">
-                    <div class="create-header">
-                        <input id="question" class="create-question" placeholder="Enter your question">
-                    </div>
-
-                    <div class="create-questions">
-
-                        <div class="create-answerrow">
-                            <div class="create-answer red">
-                                <input id="answer1" class="create-answerinput" placeholder="Answer 1">
-                            </div>
-                            <div class="create-answer yellow">
-                                <input id="answer2" class="create-answerinput" placeholder="Answer 2">
-                            </div>
-                        </div>
-                        <div class="create-answerrow">
-                            <div class="create-answer blue">
-                                <input id="answer3" class="create-answerinput" placeholder="Answer 3">
-                            </div>
-                            <div class="create-answer green">
-                                <input id="answer4" class="create-answerinput" placeholder="Answer 4">
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
+            <button onclick="create()">Create</button>
 
         </div>
+
+        <p>This page is only temporary, there will be a better way to create quizzes soon. Errors may occure.</p>
 
         <script src="index.js"></script>
 
