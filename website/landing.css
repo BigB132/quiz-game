@@ -1,0 +1,42 @@
+body {
+    background-color: #186263;
+    color: white;
+    font-family: sans-serif;
+}
+
+.content {
+    display: grid;
+    justify-content: center;
+}
+
+.hero-card {
+    background-color: #0f3e3f;
+    width: min-content;
+    padding: 16px;
+    border-radius: 8px;
+    min-width: 512px;
+    display: grid;
+    justify-content: center;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;    
+    gap: 12px;
+}
+
+.primary-btn {
+    background-color: #1a8b8f;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.secondary-btn {
+    background-color: #5f797a;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+}
