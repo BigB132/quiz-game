@@ -10,11 +10,23 @@ const createSchema = zod.object({
     quizname: zod.string().min(3, "Your quiz's name should contain atleast 3 characters").max(24, "Your quiz's name shouldn't exceed 24 characters")
 })
 
-quizRouter.post("/create", authenticate, async (req, res) => {
+const editSchema = zod.object({
+    quizId: zod.string(),
+    quizName: zod.string(),
+    questions: zod.array(   
+        zod.object({
+            question: zod.string(),
+            a1: zod.string(),
+            a2: zod.string(),
+            a3: zod.string(),
+            a4: zod.string(),
+        })
+    )
+})
+
+quizRouter.post('/create', authenticate, async (req, res) => {
 
     if(!req.authenticated) return res.status(401).json({ error: "Unauthenticated" })
-
-    console.log(req.body);  
 
     const parsed = createSchema.safeParse(req.body);
 
@@ -38,7 +50,39 @@ quizRouter.post("/create", authenticate, async (req, res) => {
 
     } catch(err) {
         console.log("Error while creating quiz:", err);
-        return res.status(400).json({ error: 'Internal server error' })
+        return res.status(400).json({ error: 'Internal server error' });
+    }
+
+})
+
+quizRouter.post('/edit', authenticate, async (req, res) => {
+
+    if(!req.authenticated) return res.status(401).json({ error: "Unautchenticated" });
+
+    console.log(req.body);
+
+    const parsed = editSchema.safeParse(req.body);
+
+    if(!parsed.success) {
+        return res.status(400).json({ error: parsed.error.issues[0]?.message })
+    }
+
+    const { quizId, quizName, questions } = parsed.data;
+
+    try {
+
+        const quiz = await Quiz.findById(quizId)
+
+        quiz.name = quizName;
+        quiz.questions = questions;
+
+        await quiz.save();
+
+        return res.status(200).json({ success: true });
+
+    } catch (err) {
+        console.log("Error while editing quiz:", err);
+        return res.status(400).json({ error: 'Internal server error' });
     }
 
 })

@@ -7,6 +7,9 @@ const answer2 = document.getElementById('answer2')
 const answer3 = document.getElementById('answer3')
 const answer4 = document.getElementById('answer4')
 
+const urlParams = new URLSearchParams(window.location.search);
+const quizId = urlParams.get('quizid');
+
 function newSlide() {
     slideList.push({ question: "", a1: "", a2: "", a3: "", a4: "" });
     renderSlides();
@@ -66,9 +69,38 @@ function renderSlides() {
 
 }
 
-function save() {
+async function save() {
 
-    
+    console.log(quizId)
+
+    try {
+
+        const response = await fetch('/api/quiz/edit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                quizId: quizId,
+                quizName: 'Hallo',
+                questions: slideList,
+            })
+        })
+
+        if(response.ok) {
+            const data = await response.json();
+            if(data.success) {
+                console.log('success');
+            } else {
+                console.log('Something went wrong');
+            }
+        } else {
+            console.log('Something went wrong')
+        }
+
+    } catch (err) {
+        console.log("Error while saving:", err);
+    }
 
 }
 

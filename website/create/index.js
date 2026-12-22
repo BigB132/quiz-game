@@ -15,7 +15,7 @@ async function create() {
         if(response.ok) {
             const data = await response.json();
             if(data.success) {
-                window.location = "/edit/?" + data.quizId;
+                window.location = "/edit/?quizid=" + data.quizId;
             }
         }
 
