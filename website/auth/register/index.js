@@ -25,7 +25,7 @@ async function register() {
         if(response.ok) {
             const data = await response.json();
             if(data.success) {
-                window.location = '/dashboard'
+                window.location = '/dashboard/'
             } else {
                 showError('Something happened')
             }
@@ -43,3 +43,7 @@ async function register() {
     }
 
 }
+
+document.getElementById('username').addEventListener('keydown', (e) => { if(e.key == 'Enter') register() })
+document.getElementById('email').addEventListener('keydown', (e) => { if(e.key == 'Enter') register() })
+document.getElementById('password').addEventListener('keydown', (e) => { if(e.key == 'Enter') register() })

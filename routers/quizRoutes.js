@@ -5,6 +5,7 @@ const { authenticate } = require('./authRoutes');
 
 const zod = require('zod');
 const Quiz = require('../models/quizModel');
+const User = require('../models/userModel');
 
 const createSchema = zod.object({
     quizname: zod.string().min(3, "Your quiz's name should contain atleast 3 characters").max(24, "Your quiz's name shouldn't exceed 24 characters")
@@ -37,6 +38,9 @@ quizRouter.post('/create', authenticate, async (req, res) => {
     const { quizname } = parsed.data;
 
     try {
+
+        const existingQuiz = await Quiz.findOne({ userId: req.userId, name: quizname });
+        if(existingQuiz) return res.status(400).json({ error: "You already have a quiz with that name" })
 
         const newQuiz = new Quiz ({
             userId: req.userId,

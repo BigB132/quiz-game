@@ -4,18 +4,12 @@
     <head>
 
         <title>Register at Quizzy</title>
-        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="/auth.css">
 
     </head>
 
     <body>
 
-        <!-- header -->
-        <div>
-        
-        </div>
-
-        <!-- main content -->
         <div class="content">
 
             <div class="form">
@@ -24,25 +18,18 @@
 
                 <div>
 
-                    <label>Username</label>
-                    <br>
-                    <input id="username" type="text">
+                    <label>Username</label><br>
+                    <input id="username" type="text"><br>
 
-                    <br>
-                    <br>
+                    <label>Email</label><br>
+                    <input id="email" type="text"><br>
 
-                    <label>Email</label>
-                    <br>
-                    <input id="email" type="text">
+                    <label>Password</label><br>
+                    <input id="password" type="password"><br>
 
-                    <br>
-                    <br>
+                    <button id="submit" class="action-btn" onclick="register()">Register</button>
 
-                    <label>Password</label>
-                    <br>
-                    <input id="password" type="password">
-
-                    <button onclick="register()">Register</button>
+                    <p class="help">Already registered? <a href="/auth/login/">Login!</a></p>
 
                 </div>
 

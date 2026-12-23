@@ -4,7 +4,8 @@
     <head>
 
         <title>Quizzy Dashboard</title>
-        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="/dashboard.css">
+        <link rel="stylesheet" href="/dialog.css">
 
     </head>
 
@@ -12,18 +13,105 @@
 
         <header>
 
-            <a href="/create/"><button>Create a new Quizzy</button></a>
+            <div class="left-header">
+                <a href="/dashboard"><span class="title">Quizzy</span></a>
+            </div>
+
+            <div class="right-header">
+                <button onclick="openDialog()" class=action-btn>Create Quizzy</button>
+                <a href="profile"><div class="circle"></div></a>
+            </div>
 
         </header>
 
-        <h2 class="dashboard">Featured Quizzys</h2>
-        <div>
-            <!-- TODO -->
-            <div class="card">
-
-
+        <h1 class="dashboard">Featured Quizzys</h1>
+        <h2>Staff Picks</h2>
+        <div class="featured-row">
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
             </div>
         </div>
+
+        <h2>Featured Creator: @BigB132</h2>
+        <div class="featured-row">
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+            <div class="featured-card">
+                <div class="thumbnail-placeholder"></div>
+                <span class="featured-title">This is a quiz</span>
+            </div>
+        </div>
+
+        <div class="frame">
+            <h2>You want to create your own quiz?</h2>
+            <button class="primary-btn" onclick="openDialog()">Make one now!</button>
+        </div>
+
+
+        <!-- create dialog -->
+        <dialog id="dialog">
+
+            <h2>Create a Quizzy</h2>
+
+            <label>Name</label><br>
+            <input id="name-input" type="text"><br>
+
+            <button class="primary-btn" onclick="createQuiz()">Submit</button> 
+            <button class="secondary-btn" onclick="closeDialog()">Cancel</button> 
+
+            <p id="error"></p>
+            
+        </dialog>
+
+        <script src="index.js"></script>
+        <script src="/dialog.js"></script>
 
     </body>
 

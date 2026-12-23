@@ -24,7 +24,7 @@ async function login() {
         if(response.ok) {
             const data = await response.json();
             if(data.success) {
-                window.location = '/dashboard'
+                window.location = '/dashboard/'
             } else {
                 showError('Something happened')
             }
@@ -42,3 +42,6 @@ async function login() {
     }
 
 }
+
+document.getElementById('email').addEventListener('keydown', (e) => { if(e.key == 'Enter') login() })
+document.getElementById('password').addEventListener('keydown', (e) => { if(e.key == 'Enter') login() })
