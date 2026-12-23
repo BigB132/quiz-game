@@ -4,7 +4,7 @@
     <head>
 
         <title>Create a new Quizzy</title>
-        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="/edit.css">
 
     </head>
 
@@ -12,49 +12,44 @@
 
         <header>
 
-            <button onclick="save()">Save</button>
-            <button>Try out</button>
+            <button class="primary-btn" onclick="save()">Save</button>
 
         </header>
 
-        <div class="edit-content">
+        <div class="content">
 
-            <div class="edit-edit-window">
+            <!-- sidebar -->
+            <div class="sidebar">
+                <div id="slides"></div>
+                <button id="newslidebtn" class="primary-btn">New Question</button>
+            </div>
 
-                <!-- sidebar -->
-                <div class="edit-sidebar">
-                    <div id="slides"></div>
-                    <button id="newslidebtn">New Question</button>
+            <!-- main content -->
+            <div class="question-answer">
+                <div class="header">
+                    <input id="question" class="question" placeholder="Enter your question" maxlength="100">
                 </div>
 
-                <!-- main content -->
-                <div class="edit-question-answer">
-                    <div class="edit-header">
-                        <input id="question" class="edit-question" placeholder="Enter your question">
+                <div class="questions">
+
+                    <div class="answerrow">
+                        <div class="answer red">
+                            <input id="answer1" class="answerinput" placeholder="Answer 1">
+                        </div>
+                        <div class="answer yellow">
+                            <input id="answer2" class="answerinput" placeholder="Answer 2">
+                        </div>
+                    </div>
+                    <div class="answerrow">
+                        <div class="answer blue">
+                            <input id="answer3" class="answerinput" placeholder="Answer 3 (optional)">
+                        </div>
+                        <div class="answer green">
+                            <input id="answer4" class="answerinput" placeholder="Answer 4 (optional)">
+                        </div>
                     </div>
 
-                    <div class="edit-questions">
-
-                        <div class="edit-answerrow">
-                            <div class="edit-answer red">
-                                <input id="answer1" class="edit-answerinput" placeholder="Answer 1">
-                            </div>
-                            <div class="edit-answer yellow">
-                                <input id="answer2" class="edit-answerinput" placeholder="Answer 2">
-                            </div>
-                        </div>
-                        <div class="edit-answerrow">
-                            <div class="edit-answer blue">
-                                <input id="answer3" class="edit-answerinput" placeholder="Answer 3 (optional)">
-                            </div>
-                            <div class="edit-answer green">
-                                <input id="answer4" class="edit-answerinput" placeholder="Answer 4 (optional)">
-                            </div>
-                        </div>
-
-                    </div>
                 </div>
-
             </div>
 
         </div>

@@ -25,4 +25,4 @@ Finally run it!
 node index.js
 ```
 
-Made for Week 9 of Terra @ Hackclub
+Made for Week 9 & 10 of Terra @ Hackclub

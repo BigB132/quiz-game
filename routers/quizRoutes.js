@@ -25,6 +25,10 @@ const editSchema = zod.object({
     )
 })
 
+const getSchema = zod.object({
+    quizId: zod.string(),
+})
+
 quizRouter.post('/create', authenticate, async (req, res) => {
 
     if(!req.authenticated) return res.status(401).json({ error: "Unauthenticated" })
@@ -87,6 +91,34 @@ quizRouter.post('/edit', authenticate, async (req, res) => {
     } catch (err) {
         console.log("Error while editing quiz:", err);
         return res.status(400).json({ error: 'Internal server error' });
+    }
+
+})
+
+quizRouter.post('/get', authenticate, async (req, res) => {
+
+    if(!req.authenticated) return res.status(401).json({ error: "Unautchenticated" });
+
+    console.log(req.body);
+
+    const parsed = getSchema.safeParse(req.body);
+
+    if(!parsed.success) {
+        return res.status(400).json({ error: parsed.error.issues[0]?.message })
+    }
+
+    const { quizId } = parsed.data;
+
+    try {
+
+        const quiz = await Quiz.findOne({ userId: req.userId, _id: quizId });
+        if (!quiz) return res.status(400).json({ error: "Quiz not found" });
+
+        return res.status(200).json({ slides: quiz.questions, name: quiz.name });
+
+    } catch(err) {
+        console.log("Error while getting quiz:", err);
+        return res.status(500).json({ error: "Internal server error" });
     }
 
 })

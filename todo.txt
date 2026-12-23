@@ -1,0 +1,36 @@
+Edit Quiz:
+Add options screen for quizzes on quiz edit page (description, thumbnail)
+Add option to select correct answer
+Add options to allow multiple answers & double points & time limit / per question
+Add images to quizzes
+Add auto save
+Add mistake checker (missing answers, missing correct answer, missing question)
+Improve edit quiz UI
+
+Profile page:
+Show all quizzes (backend for users quizzes) -> to edit screen/quick edit of name, description
+Delete quizzes
+Play button on each quiz
+
+Playing a kahoot (/play?quizid=<quizid>):
+Use websocket for everything below 
+lobby:
+    let people join using /join?gameid=123456
+    people can choose a nickname -> will be displayed in lobby
+
+in game: 
+    questions get sent to users (question, answers, image, NOT correct answer)
+    user can choose -> send back via websocket
+    count user inputs until all arrived/time over (runs on host browser)
+    show correct answers
+    continue to next question
+    repeat
+
+no questions remaining: 
+    show winners
+
+Create Quizzes and add feature them on the dashboard (implement backend for featured projects)
+
+Optional:
+Add other slide types (true/false, information, slider, etc.)
+Add leaderboard ingame
