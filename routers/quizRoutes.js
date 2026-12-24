@@ -14,6 +14,7 @@ const createSchema = zod.object({
 const editSchema = zod.object({
     quizId: zod.string(),
     quizName: zod.string(),
+    quizDescription: zod.string(),
     questions: zod.array(   
         zod.object({
             question: zod.string(),
@@ -75,13 +76,14 @@ quizRouter.post('/edit', authenticate, async (req, res) => {
         return res.status(400).json({ error: parsed.error.issues[0]?.message })
     }
 
-    const { quizId, quizName, questions } = parsed.data;
+    const { quizId, quizName, quizDescription, questions } = parsed.data;
 
     try {
 
         const quiz = await Quiz.findById(quizId)
 
         quiz.name = quizName;
+        quiz.description = quizDescription;
         quiz.questions = questions;
 
         await quiz.save();
@@ -114,7 +116,7 @@ quizRouter.post('/get', authenticate, async (req, res) => {
         const quiz = await Quiz.findOne({ userId: req.userId, _id: quizId });
         if (!quiz) return res.status(400).json({ error: "Quiz not found" });
 
-        return res.status(200).json({ slides: quiz.questions, name: quiz.name });
+        return res.status(200).json({ slides: quiz.questions, name: quiz.name, description: quiz.description });
 
     } catch(err) {
         console.log("Error while getting quiz:", err);

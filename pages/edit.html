@@ -5,6 +5,7 @@
 
         <title>Create a new Quizzy</title>
         <link rel="stylesheet" href="/edit.css">
+        <link rel="stylesheet" href="/dialog.css">
 
     </head>
 
@@ -12,7 +13,14 @@
 
         <header>
 
-            <button class="primary-btn" onclick="save()">Save</button>
+            <div class="left-header">
+                <a href="/dashboard/"><span class="title">Quizzy</span></a>
+                <button class="primary-btn" onclick="openSettings()">Quiz Settings</button>
+            </div>
+            
+            <div class="right-header">
+                <button class="primary-btn" onclick="save()">Save</button>
+            </div>
 
         </header>
 
@@ -21,7 +29,7 @@
             <!-- sidebar -->
             <div class="sidebar">
                 <div id="slides"></div>
-                <button id="newslidebtn" class="primary-btn">New Question</button>
+                <button id="newslidebtn" class="primary-btn eightpixelmargin">New Question</button>
             </div>
 
             <!-- main content -->
@@ -34,17 +42,29 @@
 
                     <div class="answerrow">
                         <div class="answer red">
+                            <div class="checkbox-container">
+                                <span id="answer1check" class="new-checkbox">✓</span>
+                            </div>
                             <input id="answer1" class="answerinput" placeholder="Answer 1">
                         </div>
                         <div class="answer yellow">
+                            <div class="checkbox-container">
+                                <span id="answer2check" class="new-checkbox">✓</span>
+                            </div>
                             <input id="answer2" class="answerinput" placeholder="Answer 2">
                         </div>
                     </div>
                     <div class="answerrow">
                         <div class="answer blue">
+                            <div class="checkbox-container">
+                                <span id="answer3check" class="new-checkbox">✓</span>
+                            </div>
                             <input id="answer3" class="answerinput" placeholder="Answer 3 (optional)">
                         </div>
                         <div class="answer green">
+                            <div class="checkbox-container">
+                                <span id="answer4check" class="new-checkbox">✓</span>
+                            </div>
                             <input id="answer4" class="answerinput" placeholder="Answer 4 (optional)">
                         </div>
                     </div>
@@ -53,6 +73,22 @@
             </div>
 
         </div>
+
+        <dialog id="settings-modal">
+
+            <h1>Quiz Settings</h1>
+
+            <label>Title</label><br>
+            <input id="quiz-name" class="dialog-input"><br>
+
+            <label>Description</label><br>
+            <textarea id="quiz-description" class="dialog-input" rows="8"></textarea><br>
+
+            <button class="primary-btn" onclick="saveSettings()">Save</button>
+            <button class="secondary-btn" onclick="closeSettings()">Cancel</button>
+
+            
+        </dialog>
 
         <script src="index.js"></script>
 

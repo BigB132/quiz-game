@@ -9,7 +9,31 @@ header {
     padding: 8px;
     display: flex;
     gap: 12px;
+}
+
+.left-header {
+    width: 100%;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 24px;
+}
+
+.right-header {
+    display: flex;
+    width: 100%;
     justify-content: right;
+}
+
+.title {
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+    height: 100%;
 }
 
 .primary-btn {
@@ -18,7 +42,6 @@ header {
     border: none;
     padding: 8px;
     border-radius: 10px;
-    margin: 8px;
 }
 
 .secondary-btn {
@@ -27,7 +50,10 @@ header {
     border: none;
     padding: 8px;
     border-radius: 10px;
-    margin: 8px;
+}
+
+.eightpixelmargin {
+    margin: 12px;
 }
 
 .content {
@@ -48,13 +74,14 @@ header {
     border-radius: 12px;
 }
 
-.slide .selected {
-    border: 7px solid #28a4a7;
+.slide.selected {
+    border: 5px solid #28a4a7;
 }
 
 .sidebar-button-row {
     display: flex;
     justify-content: center;
+    gap: 12px;
 }
 
 
@@ -102,6 +129,30 @@ header {
     text-align: center;
     background-color: transparent;
     color: white;
+}
+
+.new-checkbox {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: white;
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    border-radius: 50%;
+    margin: 25.5px;
+}
+
+.new-checkbox.selected {
+    background-color: #1daf00;
+}
+
+.new-checkbox:hover {
+    background-color: #888888;
+}
+
+.new-checkbox.selected:hover {
+    background-color: #1daf00;   
 }
 
 .answerinput::placeholder {

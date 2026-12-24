@@ -49,6 +49,10 @@ h1, h2 {
     font-weight: bold;
 }
 
+a {
+    text-decoration: none;
+}
+
 .right-header {
     width: 100%;
     display: flex;

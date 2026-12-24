@@ -1,8 +1,5 @@
 Edit Quiz:
-Add options screen for quizzes on quiz edit page (description, thumbnail)
-Add option to select correct answer
 Add options to allow multiple answers & double points & time limit / per question
-Add images to quizzes
 Add auto save
 Add mistake checker (missing answers, missing correct answer, missing question)
 Improve edit quiz UI
@@ -34,3 +31,4 @@ Create Quizzes and add feature them on the dashboard (implement backend for feat
 Optional:
 Add other slide types (true/false, information, slider, etc.)
 Add leaderboard ingame
+Add image support (for thumbnails & quizzes)

@@ -6,9 +6,20 @@ const answer1 = document.getElementById('answer1')
 const answer2 = document.getElementById('answer2')
 const answer3 = document.getElementById('answer3')
 const answer4 = document.getElementById('answer4')
+const answer1check = document.getElementById('answer1check')
+const answer2check = document.getElementById('answer2check')
+const answer3check = document.getElementById('answer3check')
+const answer4check = document.getElementById('answer4check')
+
+const settingsDialog = document.getElementById('settings-modal');
+const quizNameSetting = document.getElementById('quiz-name');
+const quizDescSetting = document.getElementById('quiz-description');
 
 const urlParams = new URLSearchParams(window.location.search);
 const quizId = urlParams.get('quizid');
+
+let quizname = null;
+let quizdescription = null;
 
 function newSlide() {
     slideList.push({ question: "", a1: "", a2: "", a3: "", a4: "" });
@@ -25,7 +36,7 @@ function duplicateSlide(slideIdx, event) {
     slideList.splice(slideIdx + 1, 0, duplicate);
 
     renderSlides();
-    selectSlide(slideIdx)
+    selectSlide(slideIdx + 1)
 
 }
 
@@ -37,6 +48,7 @@ function deleteSlide(slideIdx, event) {
 
     slideList.splice(slideIdx, 1);
     renderSlides();
+    if(slideIdx == 0) return selectSlide(slideIdx)
     selectSlide(slideIdx - 1);
 }
 
@@ -44,7 +56,7 @@ function selectSlide(slideIdx) {
 
     console.log('slide' + selectedSlide)
     const oldSlide = document.getElementById('slide' + selectedSlide);
-    oldSlide.classList.remove('selected')
+    if(oldSlide) oldSlide.classList.remove('selected')
 
     selectedSlide = slideIdx;
 
@@ -70,6 +82,7 @@ function renderSlides() {
         const slide = document.createElement('div');
         slide.id = 'slide' + slideIdx;
         slide.className = "slide";
+        if(slideIdx == selectedSlide) slide.classList.add('selected')
         slide.addEventListener('click', () => { selectSlide(slideIdx) });
 
         const buttonRow = document.createElement('div');
@@ -114,6 +127,12 @@ async function load() {
         if (response.ok) {
             const data = await response.json();
             slideList = data.slides;
+            quizname = data.name;
+            if(data.description) {
+                quizdescription = data.description;
+            } else {
+                quizdescription = "";
+            }
         }
         renderSlides();
         selectSlide(0);
@@ -132,7 +151,8 @@ async function save() {
             },
             body: JSON.stringify({
                 quizId,
-                quizName: 'Hallo',
+                quizName: quizname,
+                quizDescription: quizdescription,
                 questions: slideList,
             })
         })
@@ -152,6 +172,37 @@ async function save() {
 
 }
 
+function openSettings() {
+    quizNameSetting.value = quizname;
+    quizDescSetting.value = quizdescription;
+    settingsDialog.showModal();
+}
+
+function closeSettings() {
+    settingsDialog.close();
+}
+
+function saveSettings() {
+    quizname = quizNameSetting.value;
+    quizdescription = quizDescSetting.value;
+
+    save();
+
+    closeSettings();
+}
+
+function selectCorrectAnswer(target) {
+    if(target.classList.contains("selected")) {
+        target.classList.remove("selected");
+    } else {
+        answer1check.classList.remove("selected")
+        answer2check.classList.remove("selected")
+        answer3check.classList.remove("selected")
+        answer4check.classList.remove("selected")
+        target.classList.add("selected");
+    }
+}
+
 document.getElementById('newslidebtn').addEventListener('click', newSlide)
 
 question.addEventListener('input', () => { slideList[selectedSlide].question = question.value });
@@ -159,6 +210,11 @@ answer1.addEventListener('input', () => { slideList[selectedSlide].a1 = answer1.
 answer2.addEventListener('input', () => { slideList[selectedSlide].a2 = answer2.value });
 answer3.addEventListener('input', () => { slideList[selectedSlide].a3 = answer3.value });
 answer4.addEventListener('input', () => { slideList[selectedSlide].a4 = answer4.value });
+
+answer1check.addEventListener('click', (e) => { selectCorrectAnswer(e.target) });
+answer2check.addEventListener('click', (e) => { selectCorrectAnswer(e.target) });
+answer3check.addEventListener('click', (e) => { selectCorrectAnswer(e.target) });
+answer4check.addEventListener('click', (e) => { selectCorrectAnswer(e.target) });
 
 question.addEventListener('focusout', () => { 
     renderSlides()
