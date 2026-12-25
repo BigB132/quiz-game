@@ -88,6 +88,8 @@ function selectSlide(slideIdx) {
     const selectOptions = { 1: "Single-select", 2: "Multi-select" };
     changeSelectOptions(slideList[slideIdx].selectOption, selectOptions[slideList[slideIdx].selectOption]);
 
+    save();
+
 }
 
 function renderSlides() {
@@ -161,7 +163,11 @@ async function load() {
 }
 
 async function save() {
+    const message = document.getElementById('message');
+
     try {
+
+        message.textContent = "Saving..."    
 
         const response = await fetch('/api/quiz/edit', {
             method: 'POST',
@@ -179,14 +185,30 @@ async function save() {
             const data = await response.json();
             if(data.success) {
                 console.log('success');
+                message.textContent = "Saved"
+                setTimeout(() => {
+                    message.textContent = ""
+                }, 3000);
             } else {
                 console.log('Something went wrong');
+                message.textContent = "Internal server error"
+                setTimeout(() => {
+                    message.textContent = ""
+                }, 3000);
             }
         } else {
             console.log('Something went wrong')
+            message.textContent = "Internal server error"
+            setTimeout(() => {
+                message.textContent = ""
+            }, 3000);
         }
     } catch (err) {
         console.log("Error while saving:", err);
+        message.textContent = "Error while saving. Please check your internet connection."
+        setTimeout(() => {
+            message.textContent = ""
+        }, 3000);
     }
 
 }
@@ -220,21 +242,29 @@ function selectCorrectAnswer(target) {
         answer4check.classList.remove("selected")
         target.classList.add("selected");
     }
+
+    save();
 }
 
 function changeTimeLimit(seconds, name) {
     slideList[selectedSlide].timeLimit = seconds;
     document.getElementById('timeLimitBtn').textContent = name;
+
+    save();
 }
 
 function changePoints(points, name) {
     slideList[selectedSlide].pointMultiplier = points;
     document.getElementById('pointsMultiplierBtn').textContent = name;
+
+    save();
 }
 
 function changeSelectOptions(option, name) {
     slideList[selectedSlide].selectOption = option;
     document.getElementById('selectOptionsBtn').textContent = name;
+
+    save();
 }
 
 document.getElementById('newslidebtn').addEventListener('click', newSlide)

@@ -228,3 +228,8 @@ a {
 .dropdown:hover .dropdown-btn {
     background-color: #c4c4c4;
 }
+
+.message {
+    color: rgb(151, 151, 151);
+    margin: 0px;
+}
