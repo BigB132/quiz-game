@@ -1,6 +1,7 @@
 Edit Quiz:
-Add options to allow multiple answers & double points & time limit / per question
 Add auto save
+Implement correct answer
+fix bug: not checking if name already exists
 Add mistake checker (missing answers, missing correct answer, missing question)
 Improve edit quiz UI
 
@@ -9,7 +10,7 @@ Show all quizzes (backend for users quizzes) -> to edit screen/quick edit of nam
 Delete quizzes
 Play button on each quiz
 
-Playing a kahoot (/play?quizid=<quizid>):
+Playing a quiz (/play?quizid=<quizid>):
 Use websocket for everything below 
 lobby:
     let people join using /join?gameid=123456
@@ -28,7 +29,7 @@ no questions remaining:
 
 Create Quizzes and add feature them on the dashboard (implement backend for featured projects)
 
-Optional:
+Optional (if enough time is left):
 Add other slide types (true/false, information, slider, etc.)
 Add leaderboard ingame
 Add image support (for thumbnails & quizzes)

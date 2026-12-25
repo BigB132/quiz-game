@@ -18,10 +18,12 @@ const editSchema = zod.object({
     questions: zod.array(   
         zod.object({
             question: zod.string(),
-            a1: zod.string(),
-            a2: zod.string(),
-            a3: zod.string(),
-            a4: zod.string(),
+            answers: zod.array(
+                zod.string(),
+            ),
+            timeLimit: zod.number(),
+            pointMultiplier: zod.number(),
+            selectOption: zod.number(),
         })
     )
 })
@@ -50,7 +52,13 @@ quizRouter.post('/create', authenticate, async (req, res) => {
         const newQuiz = new Quiz ({
             userId: req.userId,
             name: quizname,
-            questions: [ { question: "", a1: "", a2: "", a3: "", a4: "" } ]
+            questions: [{ 
+                question: "",
+                answers: [],
+                timeLimit: 30,
+                pointMultiplier: 1,
+                selectOption: 1
+            }]
         })
 
         await newQuiz.save();

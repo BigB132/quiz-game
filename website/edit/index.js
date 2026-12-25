@@ -15,6 +15,10 @@ const settingsDialog = document.getElementById('settings-modal');
 const quizNameSetting = document.getElementById('quiz-name');
 const quizDescSetting = document.getElementById('quiz-description');
 
+let timeLimit = 20;
+let pointMultiplier = 1;
+let selectOption = 1;
+
 const urlParams = new URLSearchParams(window.location.search);
 const quizId = urlParams.get('quizid');
 
@@ -22,7 +26,13 @@ let quizname = null;
 let quizdescription = null;
 
 function newSlide() {
-    slideList.push({ question: "", a1: "", a2: "", a3: "", a4: "" });
+    slideList.push({ 
+        question: "",
+        answers: [],
+        timeLimit: 30,
+        pointMultiplier: 1,
+        selectOption: 1,
+    });
     renderSlides();
     selectSlide(slideList.length -1)
 }
@@ -64,10 +74,19 @@ function selectSlide(slideIdx) {
     slide.classList.add('selected')
 
     question.value = slideList[slideIdx].question;
-    answer1.value = slideList[slideIdx].a1;
-    answer2.value = slideList[slideIdx].a2;
-    answer3.value = slideList[slideIdx].a3;
-    answer4.value = slideList[slideIdx].a4;
+    answer1.value = slideList[slideIdx].answers[0] || "";
+    answer2.value = slideList[slideIdx].answers[1] || "";
+    answer3.value = slideList[slideIdx].answers[2] || "";
+    answer4.value = slideList[slideIdx].answers[3] || "";
+
+    const timeLimits = { 5: "5 Seconds", 10: "10 Seconds", 20: "20 Seconds", 30: "30 Seconds", 60: "1 Minute", 120: "2 Minutes", 300: "5 Minutes" };
+    changeTimeLimit(slideList[slideIdx].timeLimit, timeLimits[slideList[slideIdx].timeLimit])
+
+    const pointMultipliers = { 0: "No points", 1: "Standard", 2: "Double points" };
+    changePoints(slideList[slideIdx].pointMultiplier, pointMultipliers[slideList[slideIdx].pointMultiplier]);
+
+    const selectOptions = { 1: "Single-select", 2: "Multi-select" };
+    changeSelectOptions(slideList[slideIdx].selectOption, selectOptions[slideList[slideIdx].selectOption]);
 
 }
 
@@ -203,13 +222,28 @@ function selectCorrectAnswer(target) {
     }
 }
 
+function changeTimeLimit(seconds, name) {
+    slideList[selectedSlide].timeLimit = seconds;
+    document.getElementById('timeLimitBtn').textContent = name;
+}
+
+function changePoints(points, name) {
+    slideList[selectedSlide].pointMultiplier = points;
+    document.getElementById('pointsMultiplierBtn').textContent = name;
+}
+
+function changeSelectOptions(option, name) {
+    slideList[selectedSlide].selectOption = option;
+    document.getElementById('selectOptionsBtn').textContent = name;
+}
+
 document.getElementById('newslidebtn').addEventListener('click', newSlide)
 
 question.addEventListener('input', () => { slideList[selectedSlide].question = question.value });
-answer1.addEventListener('input', () => { slideList[selectedSlide].a1 = answer1.value });
-answer2.addEventListener('input', () => { slideList[selectedSlide].a2 = answer2.value });
-answer3.addEventListener('input', () => { slideList[selectedSlide].a3 = answer3.value });
-answer4.addEventListener('input', () => { slideList[selectedSlide].a4 = answer4.value });
+answer1.addEventListener('input', () => { slideList[selectedSlide].answers[0] = answer1.value });
+answer2.addEventListener('input', () => { slideList[selectedSlide].answers[1] = answer2.value });
+answer3.addEventListener('input', () => { slideList[selectedSlide].answers[2] = answer3.value });
+answer4.addEventListener('input', () => { slideList[selectedSlide].answers[3] = answer4.value });
 
 answer1check.addEventListener('click', (e) => { selectCorrectAnswer(e.target) });
 answer2check.addEventListener('click', (e) => { selectCorrectAnswer(e.target) });

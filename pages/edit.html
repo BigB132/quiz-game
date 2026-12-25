@@ -26,7 +26,7 @@
 
         <div class="content">
 
-            <!-- sidebar -->
+            <!-- left sidebar -->
             <div class="sidebar">
                 <div id="slides"></div>
                 <button id="newslidebtn" class="primary-btn eightpixelmargin">New Question</button>
@@ -69,6 +69,47 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+
+            <div class="optionsSidebar">
+                <h2>Question Properties </h2>
+                <hr>
+
+                <!-- time limit -->
+                <h3>Time Limit</h3>
+                <div class="dropdown">
+                    <button id="timeLimitBtn" class="dropdown-btn">20 Seconds</button>
+                    <div class="dropdown-content">
+                        <button onclick="changeTimeLimit(5, '5 Seconds')">5 Seconds</button>
+                        <button onclick="changeTimeLimit(10, '10 Seconds')">10 Seconds</button>
+                        <button onclick="changeTimeLimit(20, '20 Seconds')">20 Seconds</button>
+                        <button onclick="changeTimeLimit(30, '30 Seconds')">30 Seconds</button>
+                        <button onclick="changeTimeLimit(60, '1 Minute')">1 Minute</button>
+                        <button onclick="changeTimeLimit(120, '2 Minutes')">2 Minutes</button>
+                        <button onclick="changeTimeLimit(300,'5 Minutes')">5 Minutes</button>
+                    </div>
+                </div>
+
+                <!-- points -->
+                <h3>Points</h3>
+                <div class="dropdown">
+                    <button id="pointsMultiplierBtn" class="dropdown-btn">Standard</button>
+                    <div class="dropdown-content">
+                        <button onclick="changePoints(1, 'Standard')">Standard</button>
+                        <button onclick="changePoints(2, 'Double points')">Double points</button>
+                        <button onclick="changePoints(0, 'No points')">No points</button>
+                    </div>
+                </div>
+
+                <!-- select options -->
+                <h3>Answer Options</h3>
+                <div class="dropdown">
+                    <button id="selectOptionsBtn" class="dropdown-btn">Single-select</button>
+                    <div class="dropdown-content">
+                        <button onclick="changeSelectOptions(1, 'Single-select')">Single-select</button>
+                        <button onclick="changeSelectOptions(2, 'Multi-select')">Multi-select</button>
+                    </div>
                 </div>
             </div>
 
