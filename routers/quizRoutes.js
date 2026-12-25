@@ -163,4 +163,29 @@ quizRouter.post('/get', authenticate, async (req, res) => {
 
 })
 
+quizRouter.get('/getall', authenticate, async (req, res) => {
+
+    if(!req.authenticated) return res.status(401).json({ error: "Unautchenticated" });
+
+    try {
+        const quizzes = await Quiz.find({ userId: req.userId });
+        
+        const importantData = [];
+
+        for (const quiz of quizzes) {
+            importantData.push({
+                name: quiz.name,
+                description: quiz.description,
+                id: quiz._id,
+            })
+        }
+
+        return res.status(200).json({ data: importantData });
+    } catch(err) {
+        console.log("Error while getting all quizzes:", err);
+        return res.status(400).json({ error: "Internal server error" });
+    }
+
+})
+
 module.exports = quizRouter;

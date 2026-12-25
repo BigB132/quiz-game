@@ -1,9 +1,5 @@
 Edit Quiz [DONE]
-
-Profile page:
-Show all quizzes (backend for users quizzes) -> to edit screen/quick edit of name, description
-Delete quizzes
-Play button on each quiz
+Profile page [DONE]
 
 Playing a quiz (/play?quizid=<quizid>):
 Use websocket for everything below 
@@ -25,6 +21,6 @@ no questions remaining:
 Create Quizzes and feature them on the dashboard (implement backend for featured projects)
 
 Optional (if enough time is left):
-Add other slide types (true/false, information, slider, etc.)
-Add leaderboard ingame
-Add image support (for thumbnails & quizzes)
+    Add other slide types (true/false, information, slider, etc.)
+    Add leaderboard ingame
+    Add image support (for thumbnails & quizzes)

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Quizzy Profile</title>
+        <link rel="stylesheet" href="/profile.css">
+        <link rel="stylesheet" href="/dialog.css">
+    </head>
+
+    <body>
+
+        <header>
+
+            <div class="left-header">
+                <a href="/dashboard/"><span class="title">Quizzy</span></a>
+            </div>
+
+            <div class="right-header">
+                <button onclick="openDialog()" class="action-btn">Create Quizzy</button>
+                <a href="/profile/"><div class="circle"></div></a>
+            </div>
+
+        </header>
+
+        <h1>Your Quizzies</h1>
+
+        <div id="quiz-list" class="quiz-list">
+            <div class="nothing-yet">
+                No quizzies yet
+            </div>
+        </div>
+
+        <!-- quiz info -->
+        <dialog id="quizInfoDialog" class="info-dialog">
+            <!-- head row -->
+            <div class="head-row">
+                <div class="head-row-left">
+                    <h2 id="quiz-name" class="quiz-name">Quiz Name</h2>
+                </div>
+                <div class="head-row-right">
+                    <button id="play-btn" class="primary-info-btn">Play</button>
+                    <button id="edit-btn" class="secondary-info-btn">Edit</button>
+                </div>
+            </div>
+
+            <p id="quiz-description" class="quiz-description">This is the description of the quiz.</p>
+            <div class="close-div">
+                <button class="secondary-info-btn" onclick="closeQuizInfo()">Close</button>
+            </div>
+        </dialog>
+
+        <!-- create dialog -->
+        <dialog id="dialog">
+
+            <h2>Create a Quizzy</h2>
+
+            <label>Name</label><br>
+            <input id="name-input" class="dialog-input" type="text"><br>
+
+            <button class="primary-btn" onclick="createQuiz()">Submit</button> 
+            <button class="secondary-btn" onclick="closeDialog()">Cancel</button> 
+
+            <p id="error"></p>
+            
+        </dialog>
+
+        <script src="index.js"></script>
+        <script src="/dialog.js"></script>
+
+    </body>
+
+</html>
