@@ -5,7 +5,6 @@ const { authenticate } = require('./authRoutes');
 
 const zod = require('zod');
 const Quiz = require('../models/quizModel');
-const User = require('../models/userModel');
 
 const createSchema = zod.object({
     quizname: zod.string().min(3, "Your quiz's name should contain atleast 3 characters").max(24, "Your quiz's name shouldn't exceed 24 characters")
@@ -20,6 +19,9 @@ const editSchema = zod.object({
             question: zod.string(),
             answers: zod.array(
                 zod.string(),
+            ),
+            correctAnswers: zod.array(
+                zod.boolean(),
             ),
             timeLimit: zod.number(),
             pointMultiplier: zod.number(),
@@ -55,6 +57,7 @@ quizRouter.post('/create', authenticate, async (req, res) => {
             questions: [{ 
                 question: "",
                 answers: [],
+                correctAnswers: [ false, false, false, false ],
                 timeLimit: 30,
                 pointMultiplier: 1,
                 selectOption: 1
@@ -88,15 +91,42 @@ quizRouter.post('/edit', authenticate, async (req, res) => {
 
     try {
 
-        const quiz = await Quiz.findById(quizId)
+        const quiz = await Quiz.findById(quizId);
+
+        const existingQuiz = await Quiz.findOne({ userId: req.userId, name: quizName });
+        if(existingQuiz && existingQuiz?._id != quizId) return res.status(400).json({ error: "You already have a quiz with that name" })
 
         quiz.name = quizName;
         quiz.description = quizDescription;
+
+        missingDataMsg = null;
+        // mistake checker //
+        function checkQuestion(question) {
+            if (!question.question) return "You need a question!"
+            if (!question.answers[0]) return "You need to add a first answer!"
+            if (!question.answers[1]) return "You need to add a second answer!"
+            if (!question.correctAnswers.includes(true)) {
+                if (!question.selectOption == 1) {
+                    return "You need to select a correct answer!"
+                } else {
+                    return "You need to select atleast one correct answer!"
+                }
+            }
+        }
+
+        questions.forEach((question, idx) => { 
+            const mistake = checkQuestion(question);
+            if (mistake) {
+                missingDataMsg = `Problem in question ${idx +1}: ${mistake}`;
+                return;
+            }
+        })
+
         quiz.questions = questions;
 
         await quiz.save();
 
-        return res.status(200).json({ success: true });
+        return res.status(200).json({ success: true, missingDataMsg });
 
     } catch (err) {
         console.log("Error while editing quiz:", err);

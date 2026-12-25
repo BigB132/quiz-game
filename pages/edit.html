@@ -88,7 +88,7 @@
                         <button onclick="changeTimeLimit(30, '30 Seconds')">30 Seconds</button>
                         <button onclick="changeTimeLimit(60, '1 Minute')">1 Minute</button>
                         <button onclick="changeTimeLimit(120, '2 Minutes')">2 Minutes</button>
-                        <button onclick="changeTimeLimit(300,'5 Minutes')">5 Minutes</button>
+                        <button class="last" onclick="changeTimeLimit(300,'5 Minutes')">5 Minutes</button>
                     </div>
                 </div>
 
@@ -99,7 +99,7 @@
                     <div class="dropdown-content">
                         <button onclick="changePoints(1, 'Standard')">Standard</button>
                         <button onclick="changePoints(2, 'Double points')">Double points</button>
-                        <button onclick="changePoints(0, 'No points')">No points</button>
+                        <button class="last" onclick="changePoints(0, 'No points')">No points</button>
                     </div>
                 </div>
 
@@ -108,8 +108,8 @@
                 <div class="dropdown">
                     <button id="selectOptionsBtn" class="dropdown-btn">Single-select</button>
                     <div class="dropdown-content">
-                        <button onclick="changeSelectOptions(1, 'Single-select')">Single-select</button>
-                        <button onclick="changeSelectOptions(2, 'Multi-select')">Multi-select</button>
+                        <button onclick="changeSelectOptions(1, 'Single-select', true)">Single-select</button>
+                        <button class="last" onclick="changeSelectOptions(2, 'Multi-select', true)">Multi-select</button>
                     </div>
                 </div>
             </div>
@@ -131,6 +131,12 @@
 
             
         </dialog>
+
+        <div id="overlay" class="overlay">
+            <div class="error-overlay">
+                <p id="overlay-error" class="overlay-error"></p>
+            </div>
+        </div>
 
         <script src="index.js"></script>
 

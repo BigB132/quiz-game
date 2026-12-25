@@ -1,9 +1,4 @@
-Edit Quiz:
-Add auto save
-Implement correct answer
-fix bug: not checking if name already exists
-Add mistake checker (missing answers, missing correct answer, missing question)
-Improve edit quiz UI
+Edit Quiz [DONE]
 
 Profile page:
 Show all quizzes (backend for users quizzes) -> to edit screen/quick edit of name, description
@@ -19,7 +14,7 @@ lobby:
 in game: 
     questions get sent to users (question, answers, image, NOT correct answer)
     user can choose -> send back via websocket
-    count user inputs until all arrived/time over (runs on host browser)
+    count user inputs until all arrived/time over (runs on the hosts browser)
     show correct answers
     continue to next question
     repeat
@@ -27,7 +22,7 @@ in game:
 no questions remaining: 
     show winners
 
-Create Quizzes and add feature them on the dashboard (implement backend for featured projects)
+Create Quizzes and feature them on the dashboard (implement backend for featured projects)
 
 Optional (if enough time is left):
 Add other slide types (true/false, information, slider, etc.)
