@@ -20,6 +20,7 @@ const quizRouter = require('./routers/quizRoutes');
 
 const server = http.createServer(app);
 const quizWss = new WebSocketServer({ noServer: true });
+const playerWss = new WebSocketServer({ noServer: true });
 
 const rooms = {};
 
@@ -37,10 +38,7 @@ quizWss.on('connection', (ws, req) => {
     generateRoomCode();
     ws.send(`roomcode=${roomCode}`);
 
-    rooms[roomCode] = {
-        players: [],
-    }
-
+    rooms[roomCode] = { players: [], hostWs: ws };
 
     ws.on('message', (message) => {
         console.log(message.toString());
@@ -58,12 +56,48 @@ quizWss.on('connection', (ws, req) => {
     })
 })
 
+playerWss.on('connection', (ws, req) => {
+
+    let roomcode;
+
+    ws.on('message', (message) => {
+        const name = message.toString().split("=")[0];
+        const data = message.toString().split("=")[1];
+
+        console.log("name:", name)
+
+        if(name == "roomcode") {
+            if (rooms[data]?.quizid) {
+                roomcode = data;
+            } else {
+                ws.close();
+            }
+            console.log('Player connected');
+            ws.send('nickname?')
+        } else if (name == "nickname") {
+            if(rooms[roomcode].players.includes(data)) {
+                ws.send("nicknametaken");
+            } else {
+                rooms[roomcode].players.push(data);
+                ws.send("joined");
+
+                rooms[roomcode].hostWs.send(`playerjoin=${data}`);
+            }
+        }
+    })
+
+})
+
 server.on('upgrade', (request, socket, head) => {
     const { pathname } = new URL(request.url, `http://${request.headers.host}`);
     
     if(pathname === "/quizws") {
         quizWss.handleUpgrade(request, socket, head, (ws) => {
             quizWss.emit('connection', ws, request);
+        })
+    } else if (pathname === "/playerws") {
+        playerWss.handleUpgrade(request, socket, head, (ws) => {
+            playerWss.emit('connection', ws, request);
         })
     } else {
         socket.destroy();

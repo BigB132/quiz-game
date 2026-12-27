@@ -34,6 +34,7 @@ websiteRouter.get('/profile', authenticate, (req, res) => { serveAuthenticated(r
 websiteRouter.get('/create', authenticate, (req, res) => { serveAuthenticated(req, res, '/create.html') })
 websiteRouter.get('/edit', authenticate, (req, res) => { serveAuthenticated(req, res, '/edit.html') })
 websiteRouter.get('/play', authenticate, (req, res) => { serveAuthenticated(req, res, '/play.html') })
+websiteRouter.get('/join', authenticate, (req, res) => { serveAlways(req, res, '/join.html') })
 
 
 module.exports = websiteRouter;

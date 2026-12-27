@@ -45,10 +45,24 @@ async function connectToWebsocket() {
         const name = message.data.split('=')[0];
         const data = message.data.split('=')[1];
 
-        if (name === "roomcode") {
+        if (name == "roomcode") {
             console.log("New roomcode:", data);
             roomCode = data;
             roomCodeUpdate();
+        } else if (name == "playerjoin") {
+            document.getElementById('removeifwaitingisover')?.remove();
+
+            const playerDiv = document.createElement('div');
+            playerDiv.id = "playername=" + data;
+            playerDiv.className = "player";
+            
+            const playerName = document.createElement('p');
+            playerName.textContent = data;
+            playerName.className = "playername";
+
+            playerDiv.appendChild(playerName);
+
+            document.getElementById('players').append(playerDiv);
         }
     }
 

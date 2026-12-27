@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Joining a Quizzy</title>
+        <link rel="stylesheet" href="/join.css">
+    </head>
+
+    <body>
+
+        <!-- pre game -->
+        <div class="content">
+
+            <!-- input for room code/nickname -->
+            <div id="inputdiv" class="inputdiv">
+                <p id="prompt" class="entertext">Enter Pin:</p>
+                <input id="roomcode" class="codeinput" placeholder="Room Code"><br>
+                <button id="gobtn" class="action-btn">Let's go!</button>
+                <p id="error" class="error"></p>
+            </div>
+
+            <!-- waiting room -->
+            <div id="waitdiv" class="waitdiv">
+                <p class="waittext">You are in!</p>
+                <p class="subtitle">Wait until the host starts the quiz</p>
+            </div>
+
+            
+            <div class="gamediv">
+                <div class="selectrow">
+                    <div id="btn1" class="selectoption red"></div>
+                    <div id="btn2" class="selectoption yellow"></div>
+                </div>
+                
+                <div class="selectrow">
+                    <div id="btn3" class="selectoption blue"></div>
+                    <div id="btn4" class="selectoption green"></div>
+                </div>
+            </div>
+        </div>
+
+        <script src="index.js"></script>
+
+    </body>
+
+</html>

@@ -5,10 +5,15 @@ body {
 }
 
 .content {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
 
+
+/* code */
 .floating-header {
     display: flex;
     background-color: #0f3e3f;
@@ -18,6 +23,7 @@ body {
     align-items: center;
     justify-content: center;
     width: fit-content;
+    height: fit-content;
     gap: 16px;
     padding: 12px;
 }
@@ -32,4 +38,32 @@ body {
 
 .code {
     font-size: 48px;
+}
+
+.qrcode {
+    border-radius: 12px;
+}
+
+/* participants */
+.players {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90%;
+    gap: 12px;
+}
+
+.player {
+    background-color: white;
+    width: fit-content;
+    border-radius: 12px;
+    padding: 8px;
+
+}
+
+.playername {
+    color: black;
+    font-weight: bold;
+    font-size: 24px;
+    margin: 4px;
 }
