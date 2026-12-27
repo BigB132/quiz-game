@@ -33,6 +33,7 @@ websiteRouter.get('/dashboard', authenticate, (req, res) => { serveAuthenticated
 websiteRouter.get('/profile', authenticate, (req, res) => { serveAuthenticated(req, res, '/profile.html') })
 websiteRouter.get('/create', authenticate, (req, res) => { serveAuthenticated(req, res, '/create.html') })
 websiteRouter.get('/edit', authenticate, (req, res) => { serveAuthenticated(req, res, '/edit.html') })
+websiteRouter.get('/play', authenticate, (req, res) => { serveAuthenticated(req, res, '/play.html') })
 
 
 module.exports = websiteRouter;

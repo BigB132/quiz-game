@@ -34,6 +34,10 @@ const getSchema = zod.object({
     quizId: zod.string(),
 })
 
+const qrCodeSchema = zod.object({
+    room: zod.string(),
+})
+
 quizRouter.post('/create', authenticate, async (req, res) => {
 
     if(!req.authenticated) return res.status(401).json({ error: "Unauthenticated" })
@@ -184,6 +188,35 @@ quizRouter.get('/getall', authenticate, async (req, res) => {
     } catch(err) {
         console.log("Error while getting all quizzes:", err);
         return res.status(400).json({ error: "Internal server error" });
+    }
+
+})
+
+const qrcode = require('qrcode');
+
+quizRouter.post('/qrcode', authenticate, async (req, res) => {
+
+    if(!req.authenticated) return res.status(401).json({ error: "Unautchenticated" });
+
+    const parsed = qrCodeSchema.safeParse(req.body);
+
+    if(!parsed.success) {
+        return res.status(400).json({ error: parsed.error.issues[0]?.message })
+    }
+
+    const { room } = parsed.data;
+
+    try {
+        // URLUSED
+        const url = 'http://localhost:3000/join/?room=' + room;
+        console.log(url)
+        const buffer = await qrcode.toBuffer(url);
+
+        res.setHeader('Content-Type', 'image/png');
+        res.send(buffer);
+    } catch (err) {
+        console.log("Error while creating qrcode:", err);
+        return res.status(500).json({ error: "Internal server error" });
     }
 
 })

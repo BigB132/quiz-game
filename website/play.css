@@ -1,0 +1,35 @@
+body {
+    background-color: #186263;
+    margin: 0px;
+    font-family: sans-serif;
+}
+
+.content {
+    display: grid;
+    justify-content: center;
+}
+
+.floating-header {
+    display: flex;
+    background-color: #0f3e3f;
+    color: white;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    gap: 16px;
+    padding: 12px;
+}
+
+.join-msg {
+    font-size: 24px;
+}
+
+.code-div {
+
+}
+
+.code {
+    font-size: 48px;
+}
