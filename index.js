@@ -24,35 +24,53 @@ const playerWss = new WebSocketServer({ noServer: true });
 
 const rooms = {};
 
+const quizModel = require('./models/quizModel');
+
 quizWss.on('connection', (ws, req) => {
     
     console.log('Quiz websocket connected')
-    
+
     let roomCode;
+    let quiz;
+
     function generateRoomCode() {
         roomCode = Math.floor(10000000 + Math.random() * 90000000);
         if(rooms[roomCode]) return generateRoomCode();
         return;
     }
-
+    
     generateRoomCode();
     ws.send(`roomcode=${roomCode}`);
-
     rooms[roomCode] = { players: [], hostWs: ws };
 
-    ws.on('message', (message) => {
+    function sendToAllPlayers(content) {
+        for (const player of rooms[roomCode].players) {
+            player.ws.send(content);
+        }
+    }
+
+    ws.on('message', async (message) => {
         console.log(message.toString());
         const name = message.toString().split("=")[0];
         const data = message.toString().split("=")[1];
 
-        if(name === 'quizid') {
+        if(name == 'quizid') {
             rooms[roomCode].quizid = data;
             console.log(rooms[roomCode]);
-        } else if(name === '') {
 
+            quiz = await quizModel.findById(data);
+            console.log(quiz)
+        } else if(name == 'startgame') {
+            if(rooms[roomCode].players.length < 1) {
+                ws.send("notenoughplayers")
+            } else {
+                ws.send("startgame")
+                sendToAllPlayers("startgame=" + quiz.name);
+            }
+        } else if (name == "nextquestion") {
+            sendToAllPlayers("nextquestion");
         }
 
-        
     })
 })
 
@@ -64,8 +82,6 @@ playerWss.on('connection', (ws, req) => {
         const name = message.toString().split("=")[0];
         const data = message.toString().split("=")[1];
 
-        console.log("name:", name)
-
         if(name == "roomcode") {
             if (rooms[data]?.quizid) {
                 roomcode = data;
@@ -75,14 +91,22 @@ playerWss.on('connection', (ws, req) => {
             console.log('Player connected');
             ws.send('nickname?')
         } else if (name == "nickname") {
-            if(rooms[roomcode].players.includes(data)) {
+            let nameTaken = false;
+            for (const player of rooms[roomcode].players) {
+                if(player.name == data) {
+                    nameTaken = true;
+                    break;
+                }
+            }
+            if(nameTaken) {
                 ws.send("nicknametaken");
             } else {
-                rooms[roomcode].players.push(data);
+                rooms[roomcode].players.push({ name: data, ws });
                 ws.send("joined");
-
                 rooms[roomcode].hostWs.send(`playerjoin=${data}`);
             }
+        } else if (name == "a") {
+            
         }
     })
 

@@ -1,6 +1,8 @@
 const urlParams = new URLSearchParams(window.location.search);
 const quizId = urlParams.get('quizid');
 
+const startbtn = document.getElementById('start-game');
+
 let roomCode;
 
 async function fetchQuiz() {
@@ -37,6 +39,8 @@ async function connectToWebsocket() {
     ws.onopen = () => {
         console.log("Connected to ws")
         ws.send(`quizid=${quizId}`);
+
+        startbtn.addEventListener('click', () => { ws.send("startgame") });
     }
 
     ws.onmessage = (message) => {
@@ -65,11 +69,6 @@ async function connectToWebsocket() {
             document.getElementById('players').append(playerDiv);
         }
     }
-
-    document.getElementById('hello').addEventListener('click', () => {
-        ws.send('Hello World')
-    })
-
 }
 
 async function roomCodeUpdate() {

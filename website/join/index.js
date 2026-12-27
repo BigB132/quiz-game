@@ -1,5 +1,8 @@
 let connected = false;
 
+const quizhead = document.getElementById('waithead')
+const quizsubtitle = document.getElementById('waitsubtitle')
+
 const error = document.getElementById('error');
 
 async function connectWS() {
@@ -14,9 +17,33 @@ async function connectWS() {
         ws.send(`roomcode=${roomcode}`);
     }
 
-    ws.onmessage = (message) => {
+    function select(idx) {
+        document.getElementById('waitdiv').style.display = 'block';
+        document.getElementById('gamediv').style.display = 'none';
+        ws.send(`a=${idx}`)
+        quizhead.textContent = "Submitted";
+        quizsubtitle.textContent = "Let's hope the best";   
+    }
+
+    document.getElementById('btn1').addEventListener('click', () => { select(1) })
+    document.getElementById('btn2').addEventListener('click', () => { select(2) })
+    document.getElementById('btn3').addEventListener('click', () => { select(3) })
+    document.getElementById('btn4').addEventListener('click', () => { select(4) })
+
+
+    async function wait(seconds) {
+        return new Promise(resolve => setTimeout(resolve, seconds * 1000));
+    }
+
+    ws.onmessage = async (message) => {
+
+
         error.style.display = 'none'
         console.log(message);
+
+        const name = message.data.split("=")[0];
+        console.log(name)
+        const data = message.data.split("=")[1];
 
         if(message.data == "nickname?") {
             document.getElementById('prompt').textContent = "Enter a nickname";
@@ -33,8 +60,17 @@ async function connectWS() {
         } else if (message.data == "nicknametaken") {
             error.style.display = 'block';
             error.textContent = "Nickname already taken"
-        } else if (message.data == "startquiz") {
-            document.getElementById('')
+        } else if (name == "startgame") {
+            console.log("startgame")
+            quizhead.textContent = data;
+            quizsubtitle.textContent = "The Quiz is starting. Look at the host's screen!"
+            await wait(8);
+            showOptions();
+        } else if (message.data == "nextquestion") {
+            quizhead.textContent = "Next question"
+            quizsubtitle.textContent = "Look at the host's screen!"
+            await wait(5);
+            showOptions();
         }
     }
 
@@ -45,5 +81,11 @@ async function connectWS() {
     }
 
 }
+
+function showOptions() {
+    document.getElementById('waitdiv').style.display = 'none';
+    document.getElementById('gamediv').style.display = 'grid';
+}
+
 
 document.getElementById('gobtn').addEventListener('click', () => { connectWS() });

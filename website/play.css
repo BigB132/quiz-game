@@ -32,10 +32,6 @@ body {
     font-size: 24px;
 }
 
-.code-div {
-
-}
-
 .code {
     font-size: 48px;
 }
@@ -66,4 +62,26 @@ body {
     font-weight: bold;
     font-size: 24px;
     margin: 4px;
+}
+
+.start-gamediv {
+    display: flex;
+    justify-content: right;
+    width: 95%;
+}
+
+.primary-btn {
+    background-color: #1a8b8f;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.secondary-btn {
+    background-color: #5f797a;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
 }
