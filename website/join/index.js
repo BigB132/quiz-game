@@ -5,6 +5,11 @@ const quizsubtitle = document.getElementById('waitsubtitle')
 
 const error = document.getElementById('error');
 
+const urlParams = new URLSearchParams(window.location.search);
+const quizId = urlParams.get('quizid');
+
+if(quizId) document.getElementById('roomcode').value = quizId;
+
 async function connectWS() {
 
     if(connected) return;

@@ -34,7 +34,7 @@ async function fetchQuiz() {
 async function connectToWebsocket() {
 
     // URLUSED
-    const ws = new WebSocket('ws://localhost:3000/quizws');
+    const ws = new WebSocket('ws://quizz-game.up.railway.app/quizws');
 
     ws.onopen = () => {
         console.log("Connected to ws")
