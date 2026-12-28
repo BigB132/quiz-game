@@ -6,9 +6,9 @@ const quizsubtitle = document.getElementById('waitsubtitle')
 const error = document.getElementById('error');
 
 const urlParams = new URLSearchParams(window.location.search);
-const quizId = urlParams.get('quizid');
+const roomCode = urlParams.get('room');
 
-if(quizId) document.getElementById('roomcode').value = quizId;
+if(roomCode) document.getElementById('roomcode').value = roomCode;
 
 async function connectWS() {
 

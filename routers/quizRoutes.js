@@ -208,7 +208,7 @@ quizRouter.post('/qrcode', authenticate, async (req, res) => {
 
     try {
         // URLUSED
-        const url = 'https://quizz-game.up.railway.app/join/?room=' + room;
+        const url = 'http://localhost:3000/join/?room=' + room;
         console.log(url)
         const buffer = await qrcode.toBuffer(url);
 
